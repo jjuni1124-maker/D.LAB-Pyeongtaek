@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>디랩코딩학원 평택캠퍼스</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+        body { font-family: 'Noto Sans KR', sans-serif; scroll-behavior: smooth; }
+        .modal { transition: opacity 0.25s ease; }
+        body.modal-active { overflow: hidden; }
+        .hero-img { width: 100%; height: 100%; object-fit: cover; }
+    </style>
+</head>
+<body class="bg-orange-50/30 text-gray-800">
+
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md border-b border-orange-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center">
+                    <span class="text-2xl font-bold text-orange-600">D.LAB</span>
+                    <span class="ml-2 text-sm font-medium text-gray-500 border-l pl-2 border-gray-300">평택캠퍼스</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#program" class="text-gray-600 hover:text-orange-600 transition font-medium">교육과정</a>
+                    <a href="#info" class="text-gray-600 hover:text-orange-600 transition font-medium">안내 및 위치</a>
+                    <a href="https://pf.kakao.com/_xnkxexnG" target="_blank" class="px-4 py-2 bg-orange-500 text-white rounded-full hover:bg-orange-600 transition font-bold shadow-md shadow-orange-200">상담문의</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:grid lg:grid-cols-2 lg:gap-8 items-center">
+                <div class="mb-12 lg:mb-0 text-center lg:text-left">
+                    <span class="inline-block px-4 py-1.5 mb-6 text-sm font-semibold tracking-wide text-orange-700 uppercase bg-orange-100 rounded-full">상상을 현실로 만드는 코딩</span>
+                    <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 leading-tight mb-6">
+                        아이들이 스스로<br><span class="text-orange-600">질문하고 도전하는</span><br>디랩코딩 평택캠퍼스
+                    </h1>
+                    <p class="text-lg text-gray-600 mb-8 max-w-xl mx-auto lg:mx-0">
+                        단순 기술 습득을 넘어 '건강한 실패'를 통해 문제 해결력과 창의성을 기릅니다. 대치, 판교와 동일한 커리큘럼을 평택에서 만나보세요.
+                    </p>
+                    <div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-4">
+                        <a href="https://pf.kakao.com/_xnkxexnG" target="_blank" class="px-8 py-4 bg-yellow-400 text-yellow-900 font-bold rounded-xl hover:bg-yellow-500 transition shadow-lg flex items-center justify-center">
+                            <i class="fas fa-comment mr-2"></i> 카카오톡 상담하기
+                        </a>
+                        <a href="#program" class="px-8 py-4 bg-orange-50 text-orange-700 border border-orange-200 font-bold rounded-xl hover:bg-orange-100 transition flex items-center justify-center">
+                            커리큘럼 자세히 보기
+                        </a>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="rounded-3xl overflow-hidden shadow-2xl border-4 border-orange-100 aspect-[1/1] bg-gray-100">
+                        <img src="https://i.postimg.cc/1tbzWwBJ/dddd.png" alt="학원 전경" class="hero-img">
+                    </div>
+                    <div class="absolute -z-10 -top-10 -right-10 w-40 h-40 bg-orange-200 rounded-full blur-3xl opacity-50"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="program" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold mb-4 text-gray-900">교육 프로그램</h2>
+                <div class="w-16 h-1.5 bg-orange-500 mx-auto mb-4 rounded-full"></div>
+                <p class="text-gray-600">아이콘을 클릭하면 상세 교육 내용을 확인할 수 있습니다.</p>
+            </div>
+            
+            <div class="flex flex-wrap justify-center gap-6">
+                <button onclick="openModal('lego')" class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-orange-200 hover:shadow-xl transition-all group w-full sm:w-[calc(50%-1.5rem)] lg:w-[calc(33.33%-1.5rem)]">
+                    <div class="text-5xl mb-4 group-hover:scale-110 transition">🤖</div>
+                    <p class="font-bold text-lg text-gray-800">레고 코딩</p>
+                </button>
+                <button onclick="openModal('scratch')" class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-orange-200 hover:shadow-xl transition-all group w-full sm:w-[calc(50%-1.5rem)] lg:w-[calc(33.33%-1.5rem)]">
+                    <div class="text-5xl mb-4 group-hover:scale-110 transition">🐱</div>
+                    <p class="font-bold text-lg text-gray-800">스크래치</p>
+                </button>
+                <button onclick="openModal('app')" class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-orange-200 hover:shadow-xl transition-all group w-full sm:w-[calc(50%-1.5rem)] lg:w-[calc(33.33%-1.5rem)]">
+                    <div class="text-5xl mb-4 group-hover:scale-110 transition">📱</div>
+                    <p class="font-bold text-lg text-gray-800">앱 인벤터</p>
+                </button>
+                <button onclick="openModal('python')" class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-orange-200 hover:shadow-xl transition-all group w-full sm:w-[calc(50%-1.5rem)] lg:w-[calc(33.33%-1.5rem)]">
+                    <div class="text-5xl mb-4 group-hover:scale-110 transition">🐍</div>
+                    <p class="font-bold text-lg text-gray-800">파이썬</p>
+                </button>
+                <button onclick="openModal('micro')" class="bg-white p-8 rounded-2xl shadow-md border-2 border-orange-400 hover:shadow-orange-300 hover:shadow-2xl transition-all group w-full sm:w-[calc(50%-1.5rem)] lg:w-[calc(33.33%-1.5rem)]">
+                    <div class="text-5xl mb-4 group-hover:scale-110 transition">📟</div>
+                    <p class="font-bold text-lg text-gray-900">마이크로비트</p>
+                </button>
+                <button onclick="openModal('clang')" class="bg-white p-8 rounded-2xl shadow-md border-2 border-orange-400 hover:shadow-orange-300 hover:shadow-2xl transition-all group w-full sm:w-[calc(50%-1.5rem)] lg:w-[calc(33.33%-1.5rem)]">
+                    <div class="text-5xl mb-4 group-hover:scale-110 transition">💻</div>
+                    <p class="font-bold text-lg text-gray-900">C언어</p>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section id="info" class="py-20 bg-orange-50/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:grid lg:grid-cols-2 lg:gap-16 items-start">
+                <div class="space-y-8">
+                    <h2 class="text-3xl font-bold mb-4 text-gray-900">운영 및 위치 안내</h2>
+                    <div class="flex gap-4">
+                        <div class="flex-shrink-0 w-12 h-12 bg-orange-100 text-orange-600 rounded-full flex items-center justify-center"><i class="fas fa-clock"></i></div>
+                        <div>
+                            <h4 class="font-bold text-lg text-gray-800">운영 시간</h4>
+                            <p class="text-gray-600">화-금 13:00 - 21:00 / 토 09:00 - 18:00</p>
+                            <p class="text-red-500 font-medium italic">정기 휴무: 매주 일요일, 월요일</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="flex-shrink-0 w-12 h-12 bg-orange-100 text-orange-600 rounded-full flex items-center justify-center"><i class="fas fa-map-marker-alt"></i></div>
+                        <div>
+                            <h4 class="font-bold text-lg text-gray-800">주소</h4>
+                            <p class="text-gray-600 leading-relaxed">경기도 평택시 고덕로3길 27,<br>함박산프라자 5층 509호</p>
+                        </div>
+                    </div>
+                    <div class="pt-6">
+                        <a href="tel:031-664-0432" class="px-6 py-3 bg-orange-600 text-white rounded-xl font-bold flex items-center gap-2 w-fit shadow-lg hover:bg-orange-700 transition"><i class="fas fa-phone-alt"></i> 031-664-0432</a>
+                    </div>
+                </div>
+                <div class="mt-12 lg:mt-0 bg-white rounded-3xl h-[400px] flex items-center justify-center border-2 border-orange-100 overflow-hidden relative shadow-inner">
+                    <div class="absolute inset-0 opacity-10 bg-cover bg-center" style="background-image: url('https://i.postimg.cc/1tbzWwBJ/dddd.png')"></div>
+                    <div class="relative z-10 text-center p-8">
+                        <i class="fas fa-map-marked-alt text-6xl mb-4 text-orange-500"></i>
+                        <p class="font-bold text-gray-800 text-xl">지도는 네이버/카카오맵에서</p>
+                        <p class="text-orange-600 font-bold">'디랩코딩 평택캠퍼스'를 검색하세요</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-xl font-bold mb-2"><span class="text-orange-500">D.LAB</span> Pyeongtaek</p>
+            <button onclick="toggleLicense(true)" class="text-gray-400 hover:text-white text-xs underline mb-4 inline-block">오픈소스 라이선스</button>
+            <p class="text-gray-500 text-sm">© 2024 디랩코딩학원 평택캠퍼스. All rights reserved.</p>
+        </div>
+
+        <div id="licenseModal" class="fixed inset-0 bg-black/70 hidden flex items-center justify-center z-[200] px-4">
+            <div class="bg-white text-gray-800 p-6 rounded-2xl max-w-lg w-full shadow-2xl">
+                <h3 class="text-xl font-bold mb-4">라이선스 정보</h3>
+                <p class="mb-4 text-orange-600 font-bold">이것은 제미나이로 만든 프로그램입니다.</p>
+                <div class="text-sm text-gray-600 space-y-2 border-t pt-4 text-left">
+                    <p><strong>참고 및 활용 내역:</strong></p>
+                    <ul class="list-disc ml-5">
+                        <li>이미지: 사용자가 제공한 평택캠퍼스 전경 사진</li>
+                        <li>정보: 위치 및 교육과정 안내</li>
+                        <li>기술: Tailwind CSS, Font Awesome, Google Fonts</li>
+                    </ul>
+                </div>
+                <button onclick="toggleLicense(false)" class="mt-8 w-full py-3 bg-gray-900 text-white rounded-xl font-bold">닫기</button>
+            </div>
+        </div>
+    </footer>
+
+    <div id="modal" class="modal opacity-0 pointer-events-none fixed w-full h-full top-0 left-0 flex items-center justify-center z-[100]">
+        <div class="modal-overlay absolute w-full h-full bg-gray-900 opacity-60" onclick="closeModal()"></div>
+        <div class="modal-container bg-white w-11/12 md:max-w-md mx-auto rounded-3xl shadow-2xl z-[110]">
+            <div class="modal-content py-8 text-left px-8">
+                <div class="flex justify-between items-center pb-5 border-b border-orange-100">
+                    <p class="text-2xl font-bold text-orange-600" id="modal-title"></p>
+                    <div class="modal-close cursor-pointer z-50" onclick="closeModal()"><i class="fas fa-times text-gray-400"></i></div>
+                </div>
+                <div class="py-6 text-gray-700" id="modal-body"></div>
+                <div class="pt-4 flex justify-end">
+                    <button class="px-8 py-3 bg-orange-500 text-white font-bold rounded-xl" onclick="closeModal()">닫기</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const programs = {
+            lego: { title: "🤖 레고 코딩", body: "레고 에듀케이션 교구를 활용하여 로봇을 조립하고 소프트웨어로 움직여봅니다." },
+            scratch: { title: "🐱 스크래치", body: "MIT에서 개발한 블록 기반 코딩입니다. 즐겁게 원리를 습득합니다." },
+            app: { title: "📱 앱 인벤터", body: "나만의 스마트폰 앱을 직접 제작해봅니다." },
+            python: { title: "🐍 파이썬", body: "인공지능, 데이터 분석 등 실전 역량을 기릅니다." },
+            micro: { title: "📟 마이크로비트", body: "초소형 컴퓨터로 피지컬 컴퓨팅을 경험하고 하드웨어 제어를 배웁니다." },
+            clang: { title: "💻 C언어", body: "컴퓨터 사고력 확장과 알고리즘 심화 학습을 위한 정통 프로그래밍 과정입니다." },
+            web: { title: "🌐 웹 개발", body: "나만의 홈페이지를 디자인하고 구현합니다." }
+        };
+
+        function openModal(id) {
+            document.getElementById('modal-title').innerText = programs[id].title;
+            document.getElementById('modal-body').innerText = programs[id].body;
+            document.getElementById('modal').classList.remove('opacity-0', 'pointer-events-none');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.add('opacity-0', 'pointer-events-none');
+            document.body.style.overflow = 'auto';
+        }
+
+        function toggleLicense(show) {
+            const modal = document.getElementById('licenseModal');
+            if (show) modal.classList.remove('hidden');
+            else modal.classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
